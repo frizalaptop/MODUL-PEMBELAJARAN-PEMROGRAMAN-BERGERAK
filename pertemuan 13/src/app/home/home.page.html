@@ -1,0 +1,47 @@
+<ion-header translucent>
+  <!-- Toolbar 1: Judul -->
+  <ion-toolbar>
+    <ion-title>Geo Patrol AI</ion-title>
+  </ion-toolbar>
+
+  <!-- Toolbar 2: Segment -->
+  <ion-toolbar>
+    <ion-segment
+      [value]="currentLayer"
+      (ionChange)="changeLayer($event)"
+    >
+      <ion-segment-button value="normal">
+        <ion-label>Normal</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="satellite">
+        <ion-label>Satelit</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- MAP FULLSCREEN -->
+  <div #map id="map"></div>
+
+  <!-- CARD STATUS FLOATING -->
+  <div class="status-card">
+    <h2>Status Patroli</h2>
+    <p><strong>Koordinat:</strong><br>
+      {{ latitude }}, {{ longitude }}
+    </p>
+    <p><strong>Lokasi (Barcode):</strong><br>
+      {{ barcodeResult }}
+    </p>
+  </div>
+
+  <!-- FAB BUTTON -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="mulaiPatroli()">
+      <ion-icon name="scan-circle-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

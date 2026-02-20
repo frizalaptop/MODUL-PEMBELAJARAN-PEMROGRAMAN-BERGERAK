@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Daftar Akun Baru</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="ion-text-center ion-margin-bottom">
+    <h2>Buat Akun Anda</h2>
+    <p>Data password akan di-enkripsi dengan Bcrypt</p>
+  </div>
+
+  <ion-item>
+    <ion-input label="Username" labelPlacement="floating" [(ngModel)]="username"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input label="Password" type="password" labelPlacement="floating" [(ngModel)]="password"></ion-input>
+  </ion-item>
+  
+  <ion-button expand="block" class="ion-margin-top" (click)="register()">DAFTAR SEKARANG</ion-button>
+  <ion-button expand="block" fill="clear" routerLink="/login">Sudah Punya Akun? Login</ion-button>
+</ion-content>
